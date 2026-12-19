@@ -1,5 +1,6 @@
 # wechat-local-analytics
 
+[Apple Silicon 本地版使用说明](docs/MAC.md)
 本地优先、只读的微信聊天记录 CLI 与 Agent 分析工具箱。
 
 本仓库把两个层次放在一起：

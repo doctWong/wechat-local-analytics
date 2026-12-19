@@ -1,0 +1,17 @@
+(version 1)
+(allow default)
+(deny file-write*)
+(deny network*)
+(deny process-exec (require-all
+    (require-not (literal (param "PYTHON")))
+    (require-not (literal (param "CLI")))))
+(deny file-read-data
+    (require-all
+        (subpath (param "USERHOME"))
+        (require-not (subpath (param "SNAPSHOT")))
+        (require-not (literal (param "CONFIG")))
+        (require-not (literal (param "CLI")))
+        (require-not (literal (param "LIB")))
+        (require-not (literal (param "SERVER")))
+        (require-not (literal (param "API")))
+        (require-not (literal (param "SCRIPTS")))))

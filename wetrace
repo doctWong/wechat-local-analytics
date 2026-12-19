@@ -1,0 +1,11 @@
+#!/bin/zsh
+set -eu
+umask 077
+base=${0:A:h}
+export WECHAT_CLI_BIN="$base/.mac/wechat-cli"
+export WETRACE_OFFLINE_DB_ROOT="${WETRACE_OFFLINE_DB_ROOT:-$HOME/Library/Application Support/Wetrace/snapshot}"
+if [[ ${1:-} == snapshot ]]; then
+  shift
+  exec python3 "$base/scripts/mac_snapshot.py" "$@"
+fi
+exec python3 "$base/skills/wetrace/scripts/wetrace_api.py" "$@"

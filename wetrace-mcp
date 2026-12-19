@@ -1,0 +1,18 @@
+#!/bin/zsh -f
+set -eu
+base=${0:A:h}
+python_bin=/opt/homebrew/opt/python@3.15/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python
+snapshot="$HOME/Library/Application Support/Wetrace/snapshot"
+cli="$base/.mac/wechat-cli"
+lib="$base/lib/libWCDB.dylib"
+config="$HOME/.config/wxcli/config.json"
+server="$base/scripts/wetrace_mcp.py"
+api="$base/skills/wetrace/scripts"
+cd /
+exec /usr/bin/env -i HOME="$HOME" PATH=/usr/bin:/bin LC_CTYPE=UTF-8 \
+  WECHAT_CLI_BIN="$cli" WECHAT_CLI_CONFIG="$config" WECHAT_CLI_WCDB_LIB="$lib" \
+  WECHAT_CLI_STRICT_READ_ONLY=1 WETRACE_OFFLINE_DB_ROOT="$snapshot" \
+  /usr/bin/sandbox-exec -D "USERHOME=$HOME" -D "SNAPSHOT=$snapshot" \
+  -D "CONFIG=$config" -D "CLI=$cli" -D "LIB=$lib" -D "PYTHON=${python_bin:A}" \
+  -D "SERVER=$server" -D "SCRIPTS=$api" -D "API=$api/wetrace_api.py" \
+  -f "$base/scripts/wetrace-mcp.sb" "$python_bin" -I -B -S "$server"

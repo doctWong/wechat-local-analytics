@@ -26,3 +26,6 @@
 *.sqlite-wal
 *.sqlite-shm
 *.transcript.json
+
+/.mac/
+/lib/libWCDB.dylib
